@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PayFlow - Super App</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #6366f1;
+            --dark-bg: #0f172a;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --orange: #FF6600;
+            --mtn: #ffcc00;
+            --moov: #00AEEF;
+            --wave: #1da1f2;
+            --success: #10b981;
+        }
+
+        * {
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #f8fafc;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            color: var(--text-main);
+        }
+
+        .app-container {
+            width: 100%;
+            max-width: 414px;
+            background: #ffffff;
+            min-height: 100vh;
+            position: relative;
+            padding-bottom: 90px;
+            overflow-x: hidden;
+        }
+
+        /* --- Header & Balance --- */
+        header {
+            background: var(--dark-bg);
+            color: white;
+            padding: 40px 25px 80px 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .balance-card {
+            background: linear-gradient(135deg, #6366f1 0%, #a855f7 100%);
+            margin: -60px 20px 25px 20px;
+            padding: 30px 20px;
+            border-radius: 24px;
+            color: white;
+            text-align: center;
+            box-shadow: 0 20px 25px -5px rgba(99, 102, 241, 0.3);
+            position: relative;
+            z-index: 10;
+        }
+
+        .balance-card p { opacity: 0.8; margin: 0; font-size: 0.9em; text-transform: uppercase; letter-spacing: 1px; }
+        .balance-card h1 { margin: 10px 0; font-size: 2.2em; font-weight: 800; }
+
+        /* --- Services Grid --- */
+        .section-title { padding: 0 25px; font-weight: 800; font-size: 1.1em; margin-bottom: 15px; }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 12px;
+            padding: 0 20px 25px 20px;
+        }
+
+        .service-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+        }
+
+        .service-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5em;
+            transition: transform 0.2s;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+        }
+
+        .service-item:active .service-icon { transform: scale(0.9); }
+        .service-item span { font-size: 0.75em; font-weight: 600; color: #64748b; }
+
+        .bg-orange { background: var(--orange); }
+        .bg-mtn { background: var(--mtn); color: black !important; }
+        .bg-moov { background: var(--moov); }
+        .bg-wave { background: var(--wave); }
+
+        /* --- Formulaire Moderne --- */
+        #transaction-panel {
+            margin: 0 20px;
+            padding: 20px;
+            background: #f1f5f9;
+            border-radius: 20px;
+            display: none; /* Caché par défaut */
+            animation: slideUp 0.3s ease-out;
+        }
+
+        @keyframes slideUp {
+            from { transform: translateY(20px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .input-group { margin-bottom: 15px; }
+        input, select {
+            width: 100%;
+            padding: 14px;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            font-family: inherit;
+            font-size: 1em;
+            outline: none;
+            transition: border 0.2s;
+        }
+        input:focus { border-color: var(--primary); }
+
+        .btn-pay {
+            background: var(--primary);
+            color: white;
+            border: none;
+            width: 100%;
+            padding: 16px;
+            border-radius: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 10px 15px -3px rgba(99, 102, 241, 0.4);
+        }
+
+        /* --- Transactions --- */
+        .history-list { padding: 0 25px; }
+        .history-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+            border-bottom: 1px solid #f1f5f9;
+        }
+        .history-info h4 { margin: 0; font-size: 0.95em; }
+        .history-info p { margin: 4px 0 0 0; font-size: 0.8em; color: #94a3b8; }
+        .amount { font-weight: 700; text-align: right; }
+        .amount.neg { color: #ef4444; }
+
+        /* --- Navigation --- */
+        .footer-nav {
+            position: fixed;
+            bottom: 0;
+            width: 100%;
+            max-width: 414px;
+            height: 75px;
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(10px);
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            border-top: 1px solid #f1f5f9;
+            z-index: 100;
+        }
+        .nav-item { text-align: center; color: #94a3b8; font-size: 0.7em; cursor: pointer; }
+        .nav-item.active { color: var(--primary); }
+        .nav-item i { display: block; font-size: 1.8em; margin-bottom: 4px; }
+    </style>
+</head>
+<body>
+
+<div class="app-container">
+    <header>
+        <div style="font-weight: 800; font-size: 1.2em;">PayFlow</div>
+        <div style="background: #334155; padding: 8px; border-radius: 50%;">🔔</div>
+    </header>
+
+    <div class="balance-card">
+        <p>Solde disponible</p>
+        <h1 id="user-balance">25 450 FCFA</h1>
+        <div style="font-size: 0.8em; background: rgba(255,255,255,0.2); display: inline-block; padding: 5px 15px; border-radius: 20px;">
+            Compte Vérifié ✓
+        </div>
+    </div>
+
+    <div class="section-title">Services rapides</div>
+    <div class="services-grid">
+        <div class="service-item" onclick="toggleForm('Orange Money')">
+            <div class="service-icon bg-orange">O</div>
+            <span>Orange</span>
+        </div>
+        <div class="service-item" onclick="toggleForm('MTN MoMo')">
+            <div class="service-icon bg-mtn">M</div>
+            <span>MTN</span>
+        </div>
+        <div class="service-item" onclick="toggleForm('Moov Money')">
+            <div class="service-icon bg-moov">V</div>
+            <span>Moov</span>
+        </div>
+        <div class="service-item" onclick="toggleForm('Wave')">
+            <div class="service-icon bg-wave">W</div>
+            <span>Wave</span>
+        </div>
+    </div>
+
+    <div id="transaction-panel">
+        <h3 id="form-title" style="margin-top: 0;">Transfert</h3>
+        <div class="input-group">
+            <input type="tel" id="phone" placeholder="Numéro (07...)" maxlength="10">
+        </div>
+        <div class="input-group">
+            <input type="number" id="amount" placeholder="Montant FCFA">
+        </div>
+        <button class="btn-pay" onclick="processPayment()">Confirmer le paiement</button>
+        <button onclick="toggleForm()" style="background:none; border:none; color:#64748b; width:100%; margin-top:10px; cursor:pointer;">Annuler</button>
+    </div>
+
+    <div class="section-title" style="margin-top: 20px;">Activité récente</div>
+    <div class="history-list">
+        <div class="history-item">
+            <div class="history-info">
+                <h4>Achat Forfait Internet</h4>
+                <p>Aujourd'hui, 14:20</p>
+            </div>
+            <div class="amount neg">- 500 F</div>
+        </div>
+        <div class="history-item">
+            <div class="history-info">
+                <h4>Dépôt Wave</h4>
+                <p>Hier, 18:05</p>
+            </div>
+            <div class="amount" style="color:var(--success)">+ 10 000 F</div>
+        </div>
+    </div>
+
+    <nav class="footer-nav">
+        <div class="nav-item active"><i>🏠</i>Accueil</div>
+        <div class="nav-item"><i>📊</i>Stats</div>
+        <div class="nav-item"><i>💳</i>Cartes</div>
+        <div class="nav-item"><i>⚙️</i>Profil</div>
+    </nav>
+</div>
+
+<script>
+    function toggleForm(operator) {
+        const panel = document.getElementById('transaction-panel');
+        const title = document.getElementById('form-title');
+        
+        if (operator) {
+            panel.style.display = 'block';
+            title.innerText = 'Transfert ' + operator;
+            panel.scrollIntoView({ behavior: 'smooth' });
+        } else {
+            panel.style.display = 'none';
+        }
+    }
+
+    function processPayment() {
+        const amount = document.getElementById('amount').value;
+        const phone = document.getElementById('phone').value;
+
+        if(!amount || !phone) {
+            alert("Veuillez remplir tous les champs");
+            return;
+        }
+
+        // Simulation de chargement
+        const btn = document.querySelector('.btn-pay');
+        btn.innerText = "Traitement en cours...";
+        btn.disabled = true;
+
+        setTimeout(() => {
+            alert(`Succès ! ${amount} FCFA envoyés au ${phone}`);
+            btn.innerText = "Confirmer le paiement";
+            btn.disabled = false;
+            toggleForm();
+            // Ici, vous pourriez mettre à jour le solde dynamiquement
+        }, 1500);
+    }
+</script>
+
+</body>
+</html>
